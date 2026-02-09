@@ -1,7 +1,6 @@
-@import "tailwindcss";
-
-/* Custom font imports for distinctive typography */
 @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Archivo+Black&family=Work+Sans:wght@400;700&display=swap");
+
+@import "tailwindcss";
 
 @theme {
   --font-sans: "Work Sans", system-ui, -apple-system, sans-serif;

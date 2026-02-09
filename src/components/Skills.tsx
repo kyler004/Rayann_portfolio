@@ -1,0 +1,61 @@
+import { forwardRef } from "react";
+
+interface SkillsProps {
+  darkMode: boolean;
+  skills: Record<string, string[]>;
+}
+
+const Skills = forwardRef<HTMLDivElement, SkillsProps>(
+  ({ darkMode, skills }, ref) => {
+    return (
+      <section
+        ref={ref}
+        className={`py-32 px-6 border-t-8 ${
+          darkMode
+            ? "border-cyan-400 bg-slate-900"
+            : "border-orange-600 bg-white"
+        }`}
+      >
+        <div className="max-w-6xl mx-auto">
+          <h2
+            className={`text-5xl md:text-6xl font-black mb-16 ${
+              darkMode ? "text-cyan-400" : "text-orange-600"
+            }`}
+          >
+            {"<Skills />"}
+          </h2>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {Object.entries(skills).map(([category, items]) => (
+              <div key={category} className="space-y-4">
+                <h3
+                  className={`text-2xl font-black capitalize ${
+                    darkMode ? "text-slate-100" : "text-stone-900"
+                  }`}
+                >
+                  {category}
+                </h3>
+                <div className="flex flex-wrap gap-3">
+                  {items.map((skill, idx) => (
+                    <span
+                      key={idx}
+                      className={`skill-badge px-4 py-2 font-mono font-bold border-4 transition-transform hover:scale-110 ${
+                        darkMode
+                          ? "bg-slate-950 border-cyan-400 text-cyan-400"
+                          : "bg-stone-50 border-orange-600 text-orange-600"
+                      }`}
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  },
+);
+
+export default Skills;
