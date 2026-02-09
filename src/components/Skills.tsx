@@ -1,5 +1,6 @@
 import { forwardRef } from "react";
 import type { SkillsData } from "../data/skills";
+import BackgroundShapes from "./BackgroundShapes";
 
 interface SkillsProps {
   darkMode: boolean;
@@ -36,13 +37,14 @@ const Skills = forwardRef<HTMLDivElement, SkillsProps>(
     return (
       <section
         ref={ref}
-        className={`py-32 px-6 border-t-8 ${
+        className={`py-32 px-6 border-t-8 relative overflow-hidden ${
           darkMode
             ? "border-cyan-400 bg-slate-900"
             : "border-orange-600 bg-white"
         }`}
       >
-        <div className="max-w-6xl mx-auto">
+        <BackgroundShapes darkMode={darkMode} variant="skills" />
+        <div className="max-w-6xl mx-auto relative z-10">
           <h2
             className={`text-5xl md:text-6xl font-black mb-16 ${
               darkMode ? "text-cyan-400" : "text-orange-600"

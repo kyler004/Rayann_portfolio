@@ -1,4 +1,5 @@
 import { forwardRef } from "react";
+import BackgroundShapes from "./BackgroundShapes";
 
 interface HeroProps {
   darkMode: boolean;
@@ -10,6 +11,8 @@ const Hero = forwardRef<HTMLDivElement, HeroProps>(({ darkMode }, ref) => {
       ref={ref}
       className="min-h-screen flex items-center justify-center px-6 relative overflow-hidden"
     >
+      <BackgroundShapes darkMode={darkMode} variant="hero" />
+
       {/* Background accent */}
       <div
         className={`hero-accent absolute -top-20 -right-20 w-96 h-96 rounded-none border-8 opacity-10 ${

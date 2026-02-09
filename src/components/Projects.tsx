@@ -1,6 +1,7 @@
 import { forwardRef } from "react";
 import { ExternalLink, Github } from "lucide-react";
 import type { Project } from "../data/projects";
+import BackgroundShapes from "./BackgroundShapes";
 
 interface ProjectsProps {
   darkMode: boolean;
@@ -30,9 +31,10 @@ const Projects = forwardRef<HTMLDivElement, ProjectsProps>(
       <section
         ref={ref}
         id="projects"
-        className={`py-32 px-6 ${darkMode ? "bg-slate-950" : "bg-stone-50"}`}
+        className={`py-32 px-6 relative overflow-hidden ${darkMode ? "bg-slate-950" : "bg-stone-50"}`}
       >
-        <div className="max-w-7xl mx-auto">
+        <BackgroundShapes darkMode={darkMode} variant="projects" />
+        <div className="max-w-7xl mx-auto relative z-10">
           <h2
             className={`text-5xl md:text-6xl font-black mb-8 ${
               darkMode ? "text-cyan-400" : "text-orange-600"

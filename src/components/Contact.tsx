@@ -1,5 +1,6 @@
 import { useState, forwardRef } from "react";
 import { Send, Mail, Github, Linkedin } from "lucide-react";
+import BackgroundShapes from "./BackgroundShapes";
 
 interface ContactProps {
   darkMode: boolean;
@@ -30,9 +31,10 @@ const Contact = forwardRef<HTMLDivElement, ContactProps>(
       <section
         ref={ref}
         id="contact"
-        className={`py-32 px-6 ${darkMode ? "bg-slate-950" : "bg-stone-50"}`}
+        className={`py-32 px-6 relative overflow-hidden ${darkMode ? "bg-slate-950" : "bg-stone-50"}`}
       >
-        <div className="max-w-6xl mx-auto">
+        <BackgroundShapes darkMode={darkMode} variant="contact" />
+        <div className="max-w-6xl mx-auto relative z-10">
           <h2
             className={`text-5xl md:text-6xl font-black mb-8 ${
               darkMode ? "text-cyan-400" : "text-orange-600"
