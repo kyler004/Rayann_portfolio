@@ -82,12 +82,14 @@ const Portfolio = () => {
       gsap.from(".skill-badge", {
         scrollTrigger: {
           trigger: skillsRef.current,
-          start: "top 70%",
+          start: "top 80%",
+          toggleActions: "play none none none",
         },
         scale: 0,
         stagger: 0.05,
-        duration: 0.5,
+        duration: 0.4,
         ease: "back.out(1.7)",
+        immediateRender: false,
       });
     });
 

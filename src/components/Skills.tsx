@@ -8,6 +8,31 @@ interface SkillsProps {
 
 const Skills = forwardRef<HTMLDivElement, SkillsProps>(
   ({ darkMode, skills }, ref) => {
+    const getCategoryStyles = (category: string) => {
+      switch (category) {
+        case "languages":
+          return darkMode
+            ? "bg-slate-950 border-cyan-400 text-cyan-400"
+            : "bg-stone-50 border-cyan-600 text-cyan-700";
+        case "frontend":
+          return darkMode
+            ? "bg-slate-950 border-blue-400 text-blue-400"
+            : "bg-stone-50 border-blue-600 text-blue-700";
+        case "backend":
+          return darkMode
+            ? "bg-slate-950 border-emerald-400 text-emerald-400"
+            : "bg-stone-50 border-green-600 text-green-700";
+        case "tools":
+          return darkMode
+            ? "bg-slate-950 border-violet-400 text-violet-400"
+            : "bg-stone-50 border-purple-600 text-purple-700";
+        default:
+          return darkMode
+            ? "bg-slate-950 border-orange-400 text-orange-400"
+            : "bg-stone-50 border-orange-600 text-orange-700";
+      }
+    };
+
     return (
       <section
         ref={ref}
@@ -41,11 +66,7 @@ const Skills = forwardRef<HTMLDivElement, SkillsProps>(
                     {items.map((skill, idx) => (
                       <span
                         key={idx}
-                        className={`skill-badge px-4 py-2 font-mono font-bold border-4 transition-transform hover:scale-110 ${
-                          darkMode
-                            ? "bg-slate-950 border-cyan-400 text-cyan-400"
-                            : "bg-stone-50 border-orange-600 text-orange-600"
-                        }`}
+                        className={`skill-badge px-4 py-2 font-mono font-bold border-4 transition-transform hover:scale-110 ${getCategoryStyles(category)}`}
                       >
                         {skill}
                       </span>
