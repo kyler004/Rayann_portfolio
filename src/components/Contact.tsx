@@ -1,6 +1,7 @@
 import { useState, forwardRef } from "react";
 import { Send, Mail, Github, Linkedin } from "lucide-react";
 import BackgroundShapes from "./BackgroundShapes";
+import InteractiveTerminal from "./InteractiveTerminal";
 
 interface ContactProps {
   darkMode: boolean;
@@ -187,24 +188,9 @@ const Contact = forwardRef<HTMLDivElement, ContactProps>(
               </div>
             </div>
 
-            {/* Image */}
-            <div className="contact-image flex justify-center">
-              <div
-                className={`relative p-4 border-4 ${
-                  darkMode ? "border-cyan-400" : "border-orange-600"
-                }`}
-              >
-                <img
-                  src="/developer.webp"
-                  alt="Developer illustration"
-                  className="w-full max-w-md h-auto object-contain"
-                />
-                <div
-                  className={`absolute -bottom-4 -right-4 w-full h-full border-4 -z-10 ${
-                    darkMode ? "border-emerald-400" : "border-green-600"
-                  }`}
-                />
-              </div>
+            {/* Interactive Terminal */}
+            <div className="contact-image flex justify-center items-center">
+              <InteractiveTerminal darkMode={darkMode} />
             </div>
           </div>
         </div>
