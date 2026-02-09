@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Moon, Sun } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { projects } from "./data/projects";
 
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -65,13 +66,15 @@ const Portfolio = () => {
       gsap.from(".project-card", {
         scrollTrigger: {
           trigger: projectsRef.current,
-          start: "top 60%",
+          start: "top 80%",
+          toggleActions: "play none none none",
         },
-        y: 100,
+        y: 60,
         opacity: 0,
-        stagger: 0.2,
-        duration: 0.8,
-        ease: "power3.out",
+        stagger: 0.15,
+        duration: 0.6,
+        ease: "power2.out",
+        immediateRender: false,
       });
 
       // Skills - pop in
@@ -92,77 +95,7 @@ const Portfolio = () => {
 
   const toggleTheme = () => setDarkMode(!darkMode);
 
-  const projects = [
-    {
-      title: "E-Commerce Platform API",
-      tech: ["Django", "DRF", "PostgreSQL"],
-      description:
-        "Full-featured REST API with authentication, product management, and order processing. Built with scalability in mind.",
-      category: "Backend",
-      link: "#",
-      github: "#",
-    },
-    {
-      title: "Project Manager API",
-      tech: ["Django", "Django REST Framework"],
-      description:
-        "Task management system with role-based permissions, real-time updates, and collaborative features.",
-      category: "Backend",
-      link: "#",
-      github: "#",
-    },
-    {
-      title: "Fitness Tracker API",
-      tech: ["Django", "Python", "SQLite"],
-      description:
-        "Wellness tracking application backend with workout logging, progress analytics, and goal setting.",
-      category: "Backend",
-      link: "#",
-      github: "#",
-    },
-    {
-      title: "Music Player",
-      tech: ["React", "TypeScript", "Tailwind"],
-      description:
-        "Interactive audio player with playlist management, visualizer effects, and responsive controls.",
-      category: "Frontend",
-      link: "#",
-      github: "#",
-    },
-    {
-      title: "Markdown Live Editor",
-      tech: ["React", "TypeScript", "CSS"],
-      description:
-        "Real-time markdown preview editor with syntax highlighting and export functionality.",
-      category: "Frontend",
-      link: "#",
-      github: "#",
-    },
-    {
-      title: "Apex Landing Page",
-      tech: ["React", "Tailwind", "GSAP"],
-      description:
-        "Modern product landing page with smooth animations and responsive design principles.",
-      category: "Frontend",
-      link: "#",
-      github: "#",
-    },
-  ];
-
-  const secondaryProjects = [
-    {
-      title: "Tic-Tac-Toe & Ludo",
-      tech: ["C", "SDL2"],
-      description:
-        "Terminal and graphical games with PvP/PvE modes, demonstrating game logic and event handling.",
-    },
-    {
-      title: "WellnessWear (NEWERA)",
-      tech: ["Concept", "Wearable Tech", "AI"],
-      description:
-        "Safety wearable startup focused on high-risk environments with mobile and AI integration.",
-    },
-  ];
+  // projects imported from data/projects.ts
 
   const skills = {
     languages: ["C", "Python", "JavaScript", "TypeScript"],
@@ -192,12 +125,7 @@ const Portfolio = () => {
 
       <Hero ref={heroRef} darkMode={darkMode} />
       <About ref={aboutRef} darkMode={darkMode} />
-      <Projects
-        ref={projectsRef}
-        darkMode={darkMode}
-        projects={projects}
-        secondaryProjects={secondaryProjects}
-      />
+      <Projects ref={projectsRef} darkMode={darkMode} projects={projects} />
       <Skills ref={skillsRef} darkMode={darkMode} skills={skills} />
       <Contact darkMode={darkMode} />
       <Footer darkMode={darkMode} />

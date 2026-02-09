@@ -1,29 +1,31 @@
 import { forwardRef } from "react";
 import { ExternalLink, Github } from "lucide-react";
-
-interface Project {
-  title: string;
-  tech: string[];
-  description: string;
-  category: string;
-  link: string;
-  github: string;
-}
-
-interface SecondaryProject {
-  title: string;
-  tech: string[];
-  description: string;
-}
+import type { Project } from "../data/projects";
 
 interface ProjectsProps {
   darkMode: boolean;
   projects: Project[];
-  secondaryProjects: SecondaryProject[];
 }
 
 const Projects = forwardRef<HTMLDivElement, ProjectsProps>(
-  ({ darkMode, projects, secondaryProjects }, ref) => {
+  ({ darkMode, projects }, ref) => {
+    const getCategoryStyles = (category: string) => {
+      if (category === "Backend") {
+        return darkMode
+          ? "bg-emerald-400 text-slate-950 border-emerald-400"
+          : "bg-green-700 text-white border-green-700";
+      } else if (category === "Frontend") {
+        return darkMode
+          ? "bg-cyan-400 text-slate-950 border-cyan-400"
+          : "bg-blue-600 text-white border-blue-600";
+      } else {
+        // Full Stack / Other
+        return darkMode
+          ? "bg-violet-400 text-slate-950 border-violet-400"
+          : "bg-purple-700 text-white border-purple-700";
+      }
+    };
+
     return (
       <section
         ref={ref}
@@ -60,15 +62,7 @@ const Projects = forwardRef<HTMLDivElement, ProjectsProps>(
               >
                 {/* Category Badge */}
                 <div
-                  className={`absolute -top-4 -right-4 px-4 py-2 font-mono font-bold text-sm border-4 ${
-                    project.category === "Backend"
-                      ? darkMode
-                        ? "bg-emerald-400 text-slate-950 border-emerald-400"
-                        : "bg-green-700 text-white border-green-700"
-                      : darkMode
-                        ? "bg-violet-400 text-slate-950 border-violet-400"
-                        : "bg-purple-700 text-white border-purple-700"
-                  }`}
+                  className={`absolute -top-4 -right-4 px-4 py-2 font-mono font-bold text-sm border-4 ${getCategoryStyles(project.category)}`}
                 >
                   {project.category}
                 </div>
@@ -134,62 +128,6 @@ const Projects = forwardRef<HTMLDivElement, ProjectsProps>(
                 </div>
               </div>
             ))}
-          </div>
-
-          {/* Secondary Projects */}
-          <div
-            className={`border-t-4 pt-16 ${
-              darkMode ? "border-slate-800" : "border-stone-300"
-            }`}
-          >
-            <h3
-              className={`text-3xl font-black mb-8 ${
-                darkMode ? "text-slate-300" : "text-stone-700"
-              }`}
-            >
-              Early Work & Ventures
-            </h3>
-            <div className="grid md:grid-cols-2 gap-6">
-              {secondaryProjects.map((project, idx) => (
-                <div
-                  key={idx}
-                  className={`p-6 border-4 ${
-                    darkMode
-                      ? "bg-slate-900 border-slate-700"
-                      : "bg-white border-stone-300"
-                  }`}
-                >
-                  <h4
-                    className={`text-xl font-black mb-3 ${
-                      darkMode ? "text-slate-100" : "text-stone-900"
-                    }`}
-                  >
-                    {project.title}
-                  </h4>
-                  <p
-                    className={`text-sm mb-4 ${
-                      darkMode ? "text-slate-400" : "text-stone-600"
-                    }`}
-                  >
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.tech.map((tech, techIdx) => (
-                      <span
-                        key={techIdx}
-                        className={`px-2 py-1 text-xs font-mono border ${
-                          darkMode
-                            ? "border-slate-600 text-slate-400"
-                            : "border-stone-400 text-stone-600"
-                        }`}
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>
