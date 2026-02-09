@@ -11,6 +11,7 @@ import Projects from "./components/Projects";
 import Skills from "./components/Skills";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import Navbar from "./components/Navbar";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -137,6 +138,8 @@ const Portfolio = () => {
         darkMode ? "bg-slate-950 text-slate-100" : "bg-stone-50 text-stone-900"
       }`}
     >
+      <Navbar darkMode={darkMode} />
+
       {/* Theme Toggle - Fixed */}
       <button
         onClick={toggleTheme}
