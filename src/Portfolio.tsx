@@ -20,6 +20,7 @@ const Portfolio = () => {
   const aboutRef = useRef<HTMLDivElement>(null);
   const projectsRef = useRef<HTMLDivElement>(null);
   const skillsRef = useRef<HTMLDivElement>(null);
+  const contactRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -91,6 +92,34 @@ const Portfolio = () => {
         ease: "back.out(1.7)",
         immediateRender: false,
       });
+
+      // Contact - slide in from sides
+      gsap.from(".contact-form", {
+        scrollTrigger: {
+          trigger: contactRef.current,
+          start: "top 80%",
+          toggleActions: "play none none none",
+        },
+        x: -100,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power2.out",
+        immediateRender: false,
+      });
+
+      gsap.from(".contact-image", {
+        scrollTrigger: {
+          trigger: contactRef.current,
+          start: "top 80%",
+          toggleActions: "play none none none",
+        },
+        x: 100,
+        opacity: 0,
+        duration: 0.8,
+        delay: 0.2,
+        ease: "power2.out",
+        immediateRender: false,
+      });
     });
 
     return () => ctx.revert();
@@ -125,7 +154,7 @@ const Portfolio = () => {
       <About ref={aboutRef} darkMode={darkMode} />
       <Projects ref={projectsRef} darkMode={darkMode} projects={projects} />
       <Skills ref={skillsRef} darkMode={darkMode} skills={skills} />
-      <Contact darkMode={darkMode} />
+      <Contact ref={contactRef} darkMode={darkMode} />
       <Footer darkMode={darkMode} />
     </div>
   );
