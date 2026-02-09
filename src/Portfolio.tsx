@@ -3,6 +3,7 @@ import { Moon, Sun } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { projects } from "./data/projects";
+import { skills } from "./data/skills";
 
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -97,12 +98,7 @@ const Portfolio = () => {
 
   // projects imported from data/projects.ts
 
-  const skills = {
-    languages: ["C", "Python", "JavaScript", "TypeScript"],
-    frontend: ["React", "HTML/CSS", "Tailwind CSS", "GSAP"],
-    backend: ["Django", "Django REST Framework", "PostgreSQL", "SQLite"],
-    tools: ["Git", "SDL2", "Huawei eNSP", "Scientific Computing"],
-  };
+  // skills imported from data/skills.ts
 
   return (
     <div

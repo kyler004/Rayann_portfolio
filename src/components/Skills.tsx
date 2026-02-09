@@ -1,8 +1,9 @@
 import { forwardRef } from "react";
+import type { SkillsData } from "../data/skills";
 
 interface SkillsProps {
   darkMode: boolean;
-  skills: Record<string, string[]>;
+  skills: SkillsData;
 }
 
 const Skills = forwardRef<HTMLDivElement, SkillsProps>(
@@ -26,31 +27,33 @@ const Skills = forwardRef<HTMLDivElement, SkillsProps>(
           </h2>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {Object.entries(skills).map(([category, items]) => (
-              <div key={category} className="space-y-4">
-                <h3
-                  className={`text-2xl font-black capitalize ${
-                    darkMode ? "text-slate-100" : "text-stone-900"
-                  }`}
-                >
-                  {category}
-                </h3>
-                <div className="flex flex-wrap gap-3">
-                  {items.map((skill, idx) => (
-                    <span
-                      key={idx}
-                      className={`skill-badge px-4 py-2 font-mono font-bold border-4 transition-transform hover:scale-110 ${
-                        darkMode
-                          ? "bg-slate-950 border-cyan-400 text-cyan-400"
-                          : "bg-stone-50 border-orange-600 text-orange-600"
-                      }`}
-                    >
-                      {skill}
-                    </span>
-                  ))}
+            {(Object.entries(skills) as [string, string[]][]).map(
+              ([category, items]) => (
+                <div key={category} className="space-y-4">
+                  <h3
+                    className={`text-2xl font-black capitalize ${
+                      darkMode ? "text-slate-100" : "text-stone-900"
+                    }`}
+                  >
+                    {category}
+                  </h3>
+                  <div className="flex flex-wrap gap-3">
+                    {items.map((skill, idx) => (
+                      <span
+                        key={idx}
+                        className={`skill-badge px-4 py-2 font-mono font-bold border-4 transition-transform hover:scale-110 ${
+                          darkMode
+                            ? "bg-slate-950 border-cyan-400 text-cyan-400"
+                            : "bg-stone-50 border-orange-600 text-orange-600"
+                        }`}
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ))}
+              ),
+            )}
           </div>
         </div>
       </section>
