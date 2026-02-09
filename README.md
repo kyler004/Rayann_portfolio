@@ -1,73 +1,89 @@
-# React + TypeScript + Vite
+# Portfolio: Rayann
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A brutalist-style developer portfolio built with React, TypeScript, and GSAP.
 
-Currently, two official plugins are available:
+## Technologies Used
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Framework**: React + Vite
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Animations**: GSAP (GreenSock Animation Platform) + ScrollTrigger
+- **Backgrounds**: Custom SVG polygon animations
+- **Icons**: Lucide React
 
-## React Compiler
+## Project Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 🎨 Brutalist Design
 
-## Expanding the ESLint configuration
+A high-contrast, bold design system featuring:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Stark color palettes (Slate/Cyan for Dark Mode, Stone/Orange for Light Mode)
+- Thick borders and mono-layered shadows
+- Monospace typography for a developer-centric feel
+- Responsive layout with mobile-first approach
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 🚀 Performance & Animations
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **GSAP ScrollTrigger**: Scroll-driven animations for text reveals and element staggering.
+- **Polygon Backgrounds**: Section-specific floating geometric shapes (`Hero`, `Projects`, `Skills`, `Contact`).
+- **Smooth Scrolling**: Custom navbar with active state tracking and smooth anchor navigation.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### 💻 Interactive Terminal
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The contact section features a fully functional interactive terminal component:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- **Typing Animations**: Simulates real-time text output.
+- **Command History**: Tracks user inputs.
+- **Easter Eggs**: Try `joke` or `whoami`!
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+#### Available Terminal Commands
+
+| Command         | Description                            |
+| --------------- | -------------------------------------- |
+| `help`          | Lists all available commands           |
+| `about`         | Displays a summary about me            |
+| `skills`        | Shows tech stack with progress bars    |
+| `contact`       | Prints ASCII art contact card          |
+| `projects`      | Lists recent projects                  |
+| `open projects` | Smooth scrolls to the Projects section |
+| `joke`          | Tells a random developer joke 🐛       |
+| `clear`         | Clears the terminal screen             |
+| `whoami`        | "root" user check                      |
+| `ls`, `pwd`     | Filesystem navigation simulation       |
+
+## Getting Started
+
+1. **Clone the repository**
+
+   ```bash
+   git clone https://github.com/Rayann/portfolio.git
+   cd portfolio
+   ```
+
+2. **Install dependencies**
+
+   ```bash
+   npm install
+   ```
+
+3. **Run development server**
+
+   ```bash
+   npm run dev
+   ```
+
+4. **Build for production**
+   ```bash
+   npm run build
+   ```
+
+## Structure
+
+- `src/components/`: Reusable UI components (`Hero`, `Projects`, `Terminal`, etc.)
+- `src/data/`: Structured data files for projects and skills
+- `src/hooks/`: Custom React hooks
+- `public/`: Static assets (images, fonts)
+
+---
+
+© 2026 Rayann • Built with ❤️ and `code`
